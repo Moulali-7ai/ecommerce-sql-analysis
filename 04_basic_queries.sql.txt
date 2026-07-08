@@ -1,0 +1,9 @@
+04_basic_queries.sql
+
+SELECT * FROM customers;
+
+SELECT * FROM products;
+
+SELECT COUNT(*) FROM customers;
+
+SELECT COUNT(*) FROM products;

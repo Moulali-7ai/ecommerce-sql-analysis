@@ -1,0 +1,46 @@
+05_aggregate_queries.sql
+
+SELECT SUM(quantity * unit_price) AS total_revenue
+FROM order_items;
+
+SELECT COUNT(*) AS total_orders
+FROM orders;
+
+SELECT COUNT(*) AS total_customers
+FROM customers;
+
+SELECT COUNT(*) AS total_products
+FROM products;
+
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name
+HAVING MAX(o.order_date) < CURRENT_DATE - INTERVAL '90 days'
+    OR MAX(o.order_date) IS NULL;
+
+Find the Highest Revenue Product
+SELECT
+    p.product_name,
+    SUM(oi.quantity * oi.unit_price) AS revenue
+FROM products p
+JOIN order_items oi
+ON p.product_id = oi.product_id
+GROUP BY p.product_name
+ORDER BY revenue DESC
+LIMIT 1;
+
+
+Calculate Average Products per Order
+SELECT
+    ROUND(AVG(product_count), 2) AS avg_products_per_order
+FROM (
+    SELECT
+        order_id,
+        SUM(quantity) AS product_count
+    FROM order_items
+    GROUP BY order_id
+) t;

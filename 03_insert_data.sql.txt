@@ -1,0 +1,23 @@
+03_insert_data.sql
+
+INSERT INTO customers VALUES
+(1,'Rahul','Male','Mumbai','2025-01-10'),
+(2,'Priya','Female','Delhi','2025-01-15'),
+(3,'Amit','Male','Pune','2025-02-01'),
+(4,'Sneha','Female','Bangalore','2025-02-10'),
+(5,'Rohan','Male','Hyderabad','2025-03-05');
+
+INSERT INTO products VALUES
+(101,'Laptop','Electronics',65000),
+(102,'Headphones','Electronics',2500),
+(103,'Office Chair','Furniture',7000),
+(104,'Keyboard','Electronics',1800),
+(105,'Water Bottle','Home',600);
+
+INSERT INTO order_items VALUES
+(1,1001,101,1,65000),
+(2,1001,102,2,2500),
+(3,1002,103,1,7000),
+(4,1003,104,1,1800),
+(5,1004,105,3,600),
+(6,1005,101,1,65000);
